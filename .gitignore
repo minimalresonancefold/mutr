@@ -1,0 +1,5 @@
+data/
+*.pset
+*.bak
+*.zip
+.DS_Store
