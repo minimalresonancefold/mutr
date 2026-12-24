@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.2
+- Link: K2 / grid PLAY did nothing when the source was Link and `link start/stop sync` was off (the order went to the Link session, but no start/stop callback came back). Now: play locally when sync is off, go through the session when it is on, with a 0.3 s local fallback if the callback is missing.
+- Warning when the source is Link and start/stop sync is off. `link start/stop` and `link quantum` added to the CLOCK page.
+
 ## 2.4.1
 - Audio recording is now armed: switched on while stopped, the take starts with play (no silence before the first sound). Switched on while playing, it starts at once. Disarming before play leaves no file.
 

@@ -10,7 +10,7 @@
 
 engine.name = "Mutr"
 
-local M = { version = "2.4.1" }
+local M = { version = "2.4.2" }
 M.euclid = include("lib/mutr_euclid")
 for _, name in ipairs({"state", "params", "sound", "io", "mutate", "seq", "gen", "ui", "screen", "grid"}) do
   include("lib/mutr_" .. name)(M)
@@ -35,6 +35,7 @@ function init()
   M.clock_id = clock.run(M.seq_loop)
 
   M.redraw_metro = metro.init(function()
+    M.link_check()
     if M.dirty or M.playing or M.recording or M.rec_armed or M.msg_until >= util.time() - 0.2 then
       M.dirty = false
       redraw()

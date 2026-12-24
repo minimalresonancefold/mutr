@@ -1,4 +1,4 @@
-# MUTR 2.4.1
+# MUTR 2.4.2
 
 A rhythmic organism for monome norns: the drum variant of MUTA 12.7.7.
 You write a groove, it mutates around it, and HOME brings it back.
@@ -206,3 +206,7 @@ To restore it, copy the folder to `code/` and remove `.bak`.
 ### Audio recording
 
 Records the final master (after the limiter) as a 24-bit stereo WAV: `OUT` page > `record audio`, the same param in PARAMETERS, or grid keys 15 + 16. Files go to `dust/audio/mutr/mutr-YYYYMMDD-HHMMSS.wav` (reachable over SMB or maiden). A blinking `REC m:ss` shows at the top of the screen. Switched on while stopped, it arms the recorder (`REC ARM` blinks) and the take starts when you press play, not before; switched on while playing, it starts at once. Stopping playback does not end the take. After stopping, wait about 2 s before starting a new take.
+
+### Ableton Link
+
+Set the clock source to `link` (CLOCK page). The norns only passes Live's Play / Stop to MUTR when `link start/stop` (CLOCK page, norns system setting) is `enabled`, and "Start Stop Sync" is ticked in Live (Preferences > Link, Tempo & MIDI). K2 and the grid PLAY key go through the Link session when it is enabled, and simply start playback locally when it is not (a warning is shown).

@@ -111,8 +111,18 @@ return function(M)
     { name = "CLOCK", items = {
       glob("tempo", "clock_tempo"), glob("source", "clock_source"),
       glob("step", "division"), glob("swing", "swing"),
+      glob("link start/stop", "link_start_stop_sync"), glob("link quantum", "link_quantum"),
     } },
   }
+  -- drop lines whose system param does not exist (older norns)
+  for _, p in ipairs(M.pages) do
+    if p.name == "CLOCK" then
+      for i = #p.items, 1, -1 do
+        local id = p.items[i].id
+        if id and not pcall(params.lookup_param, params, id) then table.remove(p.items, i) end
+      end
+    end
+  end
   for _, p in ipairs(M.pages) do
     if p.name == "STRAIN" then
       for i, name in ipairs(M.strain_names) do p.items[i] = { l = name, strain = i } end
@@ -405,10 +415,8 @@ return function(M)
     if n == 2 and z == 1 then
       if k1 then
         M.clear_locks(M.sel_t, M.sel_s)
-      elseif params:get("clock_source") == 3 and clock.link then
-        if M.playing then clock.link.stop() else clock.link.start() end
       else
-        M.toggle_play()
+        M.transport_toggle()
       end
     elseif n == 3 then
       if z == 1 then

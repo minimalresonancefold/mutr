@@ -203,4 +203,41 @@ return function(M)
   function M.toggle_play()
     if M.playing then M.stop() else M.start() end
   end
+
+  -- Ableton Link: norns only calls clock.transport.start/stop (from or to the Link session)
+  -- when the system param "link start/stop sync" is enabled.
+  function M.link_sync_on()
+    local ok, v = pcall(params.get, params, "link_start_stop_sync")
+    return ok and v == 2
+  end
+
+  -- K2 / grid PLAY. With Link and sync on, the order goes through the session (so Live follows);
+  -- if the callback does not come back, play locally. With sync off, play locally.
+  function M.transport_toggle()
+    local want = not M.playing
+    if params:get("clock_source") == 3 and clock.link and M.link_sync_on() then
+      if want then clock.link.start() else clock.link.stop() end
+      clock.run(function()
+        clock.sleep(0.3)
+        if M.playing ~= want then
+          if want then M.start() else M.stop() end
+        end
+      end)
+    else
+      M.toggle_play()
+    end
+  end
+
+  -- warn once when Link is the source but start/stop sync is off (Live's Play would be ignored)
+  function M.link_check()
+    local src = params:get("clock_source")
+    local ok, sync = pcall(params.get, params, "link_start_stop_sync")
+    local key = src .. ":" .. tostring(ok and sync or "-")
+    if key ~= M.link_key then
+      M.link_key = key
+      if src == 3 and ok and sync == 1 then
+        M.msg("LINK: start/stop sync is OFF (CLOCK page)", 3)
+      end
+    end
+  end
 end
